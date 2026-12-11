@@ -20,6 +20,7 @@ services:
       service: db
 
   backend:
+    pull_policy: never
     depends_on:
       - db
       - redis-db
@@ -39,6 +40,7 @@ services:
         CHAIN_ID: '4000'
 
   nft_media_handler:
+    pull_policy: never
     depends_on:
       - backend
     extends:
