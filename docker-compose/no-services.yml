@@ -20,6 +20,7 @@ services:
       service: db
 
   backend:
+    pull_policy: never
     depends_on:
       - db
       - redis-db
@@ -28,20 +29,19 @@ services:
       service: backend
     build:
       context: ..
-      dockerfile: ./docker/Dockerfile
+      dockerfile: ./docker/oldUI.Dockerfile
       args:
         API_V1_READ_METHODS_DISABLED: "false"
         DISABLE_WEBAPP: "false"
         API_V1_WRITE_METHODS_DISABLED: "false"
         ADMIN_PANEL_ENABLED: ""
-        RELEASE_VERSION: 9.0.2
+        RELEASE_VERSION: 12.1.0
     links:
       - db:database
     environment:
-        ETHEREUM_JSONRPC_HTTP_URL: http://host.docker.internal:8545/
-        ETHEREUM_JSONRPC_TRACE_URL: http://host.docker.internal:8545/
-        ETHEREUM_JSONRPC_WS_URL: ws://host.docker.internal:8545/
-        CHAIN_ID: '1337'
+        ETHEREUM_JSONRPC_HTTP_URL: https://node1.ozonechain.io
+        ETHEREUM_JSONRPC_TRACE_URL: https://node1.ozonechain.io
+        CHAIN_ID: '4000'
 
   frontend:
     depends_on:

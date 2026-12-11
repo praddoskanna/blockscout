@@ -1,0 +1,58 @@
+warning: in the working copy of 'docker-compose/docker-compose.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docker-compose/envs/common-blockscout.env', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docker-compose/envs/common-frontend.env', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docker-compose/no-services.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docker-compose/services/db.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docker-compose/services/nginx-explorer.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docker/oldUI.Dockerfile', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.agents/skills/openapi-spec/scripts/generate-spec.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.agents/skills/openapi-spec/scripts/leaf-schemas-cache-check.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.agents/skills/openapi-spec/scripts/leaf-schemas-collect-facts.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.devcontainer/bin/bs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.devcontainer/bin/extract_apps.exs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.github/scripts/select-builder.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'apps/explorer/priv/compile_solc.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'bin/deploy', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'bin/deployment/build', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'bin/deployment/health_check', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'bin/deployment/migrate', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'bin/deployment/start', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'bin/deployment/stop', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'bin/install_chrome_headless.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'bin/test', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'bin/version_bump.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'types-package/scripts/chain-types.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'types-package/scripts/generate-spec.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'types-package/scripts/generate-types.sh', LF will be replaced by CRLF the next time Git touches it
+ .../skills/openapi-spec/scripts/generate-spec.sh   |   0
+ .../scripts/leaf-schemas-cache-check.sh            |   0
+ .../scripts/leaf-schemas-collect-facts.py          |   0
+ .devcontainer/bin/bs                               |   0
+ .devcontainer/bin/extract_apps.exs                 |   0
+ .github/scripts/select-builder.sh                  |   0
+ .../assets/static/images/icons/etherchain.png      | Bin [31m305[m -> [32m305[m bytes
+ .../assets/static/images/icons/etherchain@2x.png   | Bin [31m569[m -> [32m569[m bytes
+ .../assets/static/images/lukso_dashboard_image.png | Bin [31m22431[m -> [32m22431[m bytes
+ .../assets/static/images/lukso_logo.png            | Bin [31m2326[m -> [32m2326[m bytes
+ .../assets/static/images/lukso_logo_footer.png     | Bin [31m2263[m -> [32m2263[m bytes
+ apps/explorer/priv/compile_solc.js                 |   0
+ bin/deploy                                         |   0
+ bin/deployment/build                               |   0
+ bin/deployment/health_check                        |   0
+ bin/deployment/migrate                             |   0
+ bin/deployment/start                               |   0
+ bin/deployment/stop                                |   0
+ bin/install_chrome_headless.sh                     |   0
+ bin/test                                           |   0
+ bin/version_bump.sh                                |   0
+ docker-compose/docker-compose.yml                  |  11 [32m++++[m[31m---[m
+ docker-compose/envs/common-blockscout.env          |  33 [32m++++++++++++++[m[31m-------[m
+ docker-compose/envs/common-frontend.env            |  16 [32m+++++[m[31m-----[m
+ docker-compose/no-services.yml                     |  12 [32m++++[m[31m----[m
+ docker-compose/services/db.yml                     |   2 [32m+[m[31m-[m
+ docker-compose/services/nginx-explorer.yml         |   2 [32m+[m[31m-[m
+ docker/oldUI.Dockerfile                            |   4 [32m+[m[31m--[m
+ types-package/scripts/chain-types.sh               |   0
+ types-package/scripts/generate-spec.sh             |   0
+ types-package/scripts/generate-types.sh            |   0
+ 31 files changed, 45 insertions(+), 35 deletions(-)
