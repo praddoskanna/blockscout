@@ -84,6 +84,9 @@ defmodule BlockScoutWeb.API.V2.StatsController do
           nil
       end
 
+    gas_price = Application.get_env(:block_scout_web, :gas_price)
+    gas_prices = override_gas_prices(gas_prices, gas_price)
+
     coin_price_change =
       case Market.fetch_recent_history() do
         [_today, yesterday | _] ->
@@ -98,8 +101,6 @@ defmodule BlockScoutWeb.API.V2.StatsController do
         _ ->
           nil
       end
-
-    gas_price = Application.get_env(:block_scout_web, :gas_price)
 
     json(
       conn,
@@ -138,6 +139,31 @@ defmodule BlockScoutWeb.API.V2.StatsController do
     if Decimal.compare(gas_limit, 0) == :eq,
       do: 0,
       else: gas_used |> Decimal.div(gas_limit) |> Decimal.mult(100) |> Decimal.to_float()
+  end
+
+  defp override_gas_prices(gas_prices, nil), do: gas_prices
+
+  defp override_gas_prices(gas_prices, fixed_gas_price) do
+    fixed_gas_price = Decimal.new(fixed_gas_price)
+    fixed_gas_price_wei = fixed_gas_price |> Decimal.mult(Decimal.new(1_000_000_000)) |> Decimal.to_integer()
+    fixed_gas_price = Decimal.to_float(fixed_gas_price)
+
+    gas_prices = gas_prices || %{}
+
+    Map.new([:slow, :average, :fast], fn tier ->
+      tier_gas_price = Map.get(gas_prices, tier) || %{}
+
+      {tier,
+       Map.merge(tier_gas_price, %{
+         price: fixed_gas_price,
+         time: nil,
+         base_fee: nil,
+         priority_fee: nil,
+         fiat_price: nil,
+         priority_fee_wei: nil,
+         wei: Integer.to_string(fixed_gas_price_wei)
+       })}
+    end)
   end
 
   operation :transactions_chart,

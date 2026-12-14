@@ -34,6 +34,35 @@ defmodule BlockScoutWeb.API.V2.StatsControllerTest do
       assert Map.has_key?(response, "market_cap")
       assert Map.has_key?(response, "network_utilization_percentage")
     end
+
+    test "uses the configured static gas price for every tier", %{conn: conn} do
+      previous_gas_price = Application.get_env(:block_scout_web, :gas_price)
+      Application.put_env(:block_scout_web, :gas_price, "5000")
+
+      on_exit(fn ->
+        if is_nil(previous_gas_price) do
+          Application.delete_env(:block_scout_web, :gas_price)
+        else
+          Application.put_env(:block_scout_web, :gas_price, previous_gas_price)
+        end
+      end)
+
+      request = get(conn, "/api/v2/stats")
+
+      assert %{"slow" => 5000.0, "average" => 5000.0, "fast" => 5000.0} =
+               json_response(request, 200)["gas_prices"]
+
+      request =
+        conn
+        |> put_req_header("updated-gas-oracle", "true")
+        |> get("/api/v2/stats")
+
+      assert %{
+               "slow" => %{"price" => 5000.0, "wei" => "5000000000000"},
+               "average" => %{"price" => 5000.0, "wei" => "5000000000000"},
+               "fast" => %{"price" => 5000.0, "wei" => "5000000000000"}
+             } = json_response(request, 200)["gas_prices"]
+    end
   end
 
   describe "/stats/charts/market" do
