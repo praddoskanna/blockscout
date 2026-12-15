@@ -12,6 +12,7 @@ services:
     volumes:
       - ../../images:/app/ozone-assets:ro
       - ../../images/favicon:/app/public/assets/favicon:ro
+      - ../../images/social-icons:/app/public/assets/social-icons:ro
       - ../scripts/frontend-entrypoint.sh:/app/custom-entrypoint.sh:ro
     env_file:
       -  ../envs/common-frontend.env
