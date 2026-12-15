@@ -7,7 +7,11 @@ services:
     platform: linux/amd64
     restart: always
     container_name: 'frontend'
+    entrypoint: ["bash", "/app/custom-entrypoint.sh"]
+    command: ["node", "server.js"]
     volumes:
       - ../../images:/app/ozone-assets:ro
+      - ../../images/favicon:/app/public/assets/favicon:ro
+      - ../scripts/frontend-entrypoint.sh:/app/custom-entrypoint.sh:ro
     env_file:
       -  ../envs/common-frontend.env
